@@ -1,29 +1,32 @@
-# LangChain + Ollama RAG System
+# Privacy-First Local RAG Pipeline 🔒
 
-**Professor's Assignment**: A complete RAG (Retrieval-Augmented Generation) system using LangChain framework and Ollama (local LLM) - no paid APIs required.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 
-## Overview
+A fully local Retrieval-Augmented Generation (RAG) system that allows users to chat with their documents (PDFs, Images, Web URLs) without sending sensitive data to external APIs like OpenAI. 
 
-This project implements a production-ready RAG system that:
-- **Loads documents** from multiple formats (PDF, Image with OCR, Web articles)
-- **Chunks text** intelligently using RecursiveCharacterTextSplitter
-- **Generates embeddings** locally using sentence-transformers (no API costs)
-- **Stores vectors** in ChromaDB for efficient similarity search
-- **Retrieves context** relevant to user queries
-- **Generates answers** using Ollama (local LLM running on your machine)
+By leveraging local LLMs via Ollama and a local ChromaDB vector store, this pipeline ensures 100% data privacy while providing highly accurate, context-aware responses.
 
-**Key Features:**
-- ✅ No paid APIs (OpenAI, Anthropic, etc.)
-- ✅ Runs entirely offline (after initial setup)
-- ✅ Free and open-source components
-- ✅ LangChain framework for production-grade RAG
-- ✅ Side-by-side comparison: RAG vs non-RAG
+## 🚀 Business Value & Use Cases
+* **Data Privacy:** Query confidential internal HR documents, financial reports, or proprietary codebases with zero risk of data leakage.
+* **Cost Efficiency:** Runs entirely on local compute, eliminating recurring API token costs.
+* **Side-by-Side Evaluation:** Built-in UI feature to instantly compare standard LLM responses against context-augmented RAG responses to evaluate hallucination reduction.
 
-## Architecture
+---
 
-```
+## ⚙️ Architecture & Tech Stack
+
+* **Frontend:** Streamlit (for the interactive chat UI and document upload)
+* **Orchestration:** LangChain
+* **Embeddings & Vector Database:** ChromaDB 
+* **Local LLM Server:** Ollama (running models like Llama 3 or Mistral locally)
+* **Document Loaders:** PyPDFLoader, WebBaseLoader, PIL + pytesseract
+
+```text
 ┌─────────────────────────────────────────────────────────┐
-│                   DOCUMENT INGESTION                     │
+│                   DOCUMENT INGESTION                    │
 └─────────────────────────────────────────────────────────┘
 
 PDFs → PyPDFLoader ────┐
@@ -39,7 +42,7 @@ Web URLs → WebBaseLoader ─┘
           (persist_directory="./chroma_db")
 
 ┌─────────────────────────────────────────────────────────┐
-│                      RAG QUERY FLOW                      │
+│                      RAG QUERY FLOW                     │
 └─────────────────────────────────────────────────────────┘
 
 User Question
@@ -402,23 +405,7 @@ rm -rf chroma_db/
 **Vector Search:**
 - Very fast (<100ms) for collections up to 10,000 chunks
 
-## Professor's Requirements Checklist
 
-✅ **LangChain framework** - Used throughout
-✅ **Ollama (local LLM)** - ChatOpenAI with custom base_url
-✅ **No paid APIs** - Everything runs locally
-✅ **3+ document formats** - PDF (PyPDFLoader), Image (PIL+OCR), Web (WebBaseLoader)
-✅ **RecursiveCharacterTextSplitter** - chunk_size=500, overlap=100
-✅ **HuggingFaceEmbeddings** - sentence-transformers/all-MiniLM-L6-v2
-✅ **ChromaDB** - Vector store with persistence
-✅ **Retriever with k=4** - vectordb.as_retriever(search_kwargs={"k": 4})
-✅ **Prompt template** - Context + Question + "I don't know" fallback
-✅ **Streamlit UI** - Complete web interface
-✅ **RAG vs non-RAG demonstration** - Side-by-side tabs
-
-## License
-
-Educational project for class assignment.
 
 ## Credits
 
