@@ -9,6 +9,9 @@ A fully local Retrieval-Augmented Generation (RAG) system that allows users to c
 
 By leveraging local LLMs via Ollama and a local ChromaDB vector store, this pipeline ensures 100% data privacy while providing highly accurate, context-aware responses.
 
+<img width="722" height="405" alt="image" src="https://github.com/user-attachments/assets/b86a8c8a-5ad4-40d3-98b2-4bedd5f9a2ba" />
+
+
 ## 🚀 Business Value & Use Cases
 * **Data Privacy:** Query confidential internal HR documents, financial reports, or proprietary codebases with zero risk of data leakage.
 * **Cost Efficiency:** Runs entirely on local compute, eliminating recurring API token costs.
@@ -174,6 +177,9 @@ This will open a web browser at `http://localhost:8501`
 
 **Sidebar → Document Ingestion:**
 
+<img width="402" height="768" alt="image (1)" src="https://github.com/user-attachments/assets/221182cc-eba3-4efe-b6bf-ac9f201bd6af" />
+
+
 1. **PDF Documents:**
    - Click "Upload PDF files"
    - Select one or more PDF files
@@ -252,6 +258,9 @@ rag/
 ```
 
 ## Technical Details
+
+<img width="1024" height="565" alt="image (2)" src="https://github.com/user-attachments/assets/b6ccdc5b-2809-460f-9ba4-34c42c5d3a9e" />
+
 
 ### Embeddings
 
