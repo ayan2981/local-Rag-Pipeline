@@ -1,0 +1,15 @@
+# Vector Database
+chroma_db/
+
+# Python environments and cache
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# Streamlit / Temp files
+.streamlit/
+*.tmp
