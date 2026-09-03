@@ -5,27 +5,25 @@
 ![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 
-A fully local Retrieval-Augmented Generation (RAG) system that allows users to chat with their documents (PDFs, Images, Web URLs) without sending sensitive data to external APIs like OpenAI. 
+A fully local Retrieval-Augmented Generation (RAG) system that allows users to chat with their documents (PDFs, images, web URLs) without sending sensitive data to external APIs like OpenAI.
 
 By leveraging local LLMs via Ollama and a local ChromaDB vector store, this pipeline ensures 100% data privacy while providing highly accurate, context-aware responses.
 
-<img width="722" height="405" alt="image" src="https://github.com/user-attachments/assets/b86a8c8a-5ad4-40d3-98b2-4bedd5f9a2ba" />
-
-
 ## 🚀 Business Value & Use Cases
-* **Data Privacy:** Query confidential internal HR documents, financial reports, or proprietary codebases with zero risk of data leakage.
-* **Cost Efficiency:** Runs entirely on local compute, eliminating recurring API token costs.
-* **Side-by-Side Evaluation:** Built-in UI feature to instantly compare standard LLM responses against context-augmented RAG responses to evaluate hallucination reduction.
+
+- **Data Privacy:** Query confidential internal HR documents, financial reports, or proprietary codebases with zero risk of data leakage.
+- **Cost Efficiency:** Runs entirely on local compute, eliminating recurring API token costs.
+- **Side-by-Side Evaluation:** Built-in UI feature to instantly compare standard LLM responses against context-augmented RAG responses to evaluate hallucination reduction.
 
 ---
 
 ## ⚙️ Architecture & Tech Stack
 
-* **Frontend:** Streamlit (for the interactive chat UI and document upload)
-* **Orchestration:** LangChain
-* **Embeddings & Vector Database:** ChromaDB 
-* **Local LLM Server:** Ollama (running models like Llama 3 or Mistral locally)
-* **Document Loaders:** PyPDFLoader, WebBaseLoader, PIL + pytesseract
+- **Frontend:** Streamlit (interactive chat UI and document upload)
+- **Orchestration:** LangChain
+- **Embeddings & Vector Database:** ChromaDB
+- **Local LLM Server:** Ollama (running models like Llama 3 or Mistral locally)
+- **Document Loaders:** PyPDFLoader, WebBaseLoader, PIL + pytesseract
 
 ```text
 ┌─────────────────────────────────────────────────────────┐
@@ -65,13 +63,29 @@ ChatOpenAI → Ollama (http://localhost:11434/v1)
 Generated Answer + Source Citations
 ```
 
+## Project Structure
+
+```text
+local-Rag-Pipeline/
+├─ app.py                 # Streamlit web interface & main entry point
+├─ load_documents.py      # LangChain document loaders (PDF, image, web)
+├─ rag_pipeline.py        # Core RAG logic with LangChain + Ollama
+├─ requirements.txt       # Python dependencies
+├─ README.md              # This file
+└─ chroma_db/             # ChromaDB storage (auto-created on first run)
+```
+
+Place your source documents in a `data/` folder at the project root if you want to pre-organize them, though the UI supports direct uploads.
+
+---
+
 ## Prerequisites
 
 ### 1. Python 3.8+
 
 ```bash
 python --version
-# Should be 3.8 or higher
+# Should be 3.8 or higher (3.10+ recommended)
 ```
 
 ### 2. Ollama (Local LLM)
@@ -84,7 +98,7 @@ python --version
   ```
 
 - **Windows:**
-  Download installer from https://ollama.ai/download
+  Download installer from [https://ollama.ai/download](https://ollama.ai/download)
 
 **Verify Installation:**
 ```bash
@@ -117,15 +131,34 @@ curl http://localhost:11434
 Ollama is running
 ```
 
+---
+
 ## Installation
 
-### 1. Clone or Download This Project
+### 1. Clone the Repository
 
 ```bash
-cd C:\Users\faisa_r4fnvgz\Desktop\rag
+git clone https://github.com/ayan2981/local-Rag-Pipeline.git
+cd local-Rag-Pipeline
 ```
 
-### 2. Install Python Dependencies
+### 2. (Optional but Recommended) Create a Virtual Environment
+
+```bash
+# macOS / Linux
+python3 -m venv venv
+source venv/bin/activate
+
+# Windows (PowerShell)
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+
+# Windows (cmd)
+python -m venv venv
+venv\Scripts\activate.bat
+```
+
+### 3. Install Python Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -143,11 +176,16 @@ This installs:
 - `openai==1.6.1` - OpenAI client (used for Ollama compatibility)
 - `python-dotenv==1.0.0` - Environment variables
 
-### 3. (Optional) Install Tesseract OCR for Image Text Extraction
+> If you add new Python packages later, update `requirements.txt` with:
+> ```bash
+> pip freeze > requirements.txt
+> ```
+
+### 4. (Optional) Install Tesseract OCR for Image Text Extraction
 
 **Only needed if you want to extract text from images.**
 
-- **Windows:** Download from https://github.com/UB-Mannheim/tesseract/wiki
+- **Windows:** Download from [https://github.com/UB-Mannheim/tesseract/wiki](https://github.com/UB-Mannheim/tesseract/wiki)
 - **macOS:** `brew install tesseract`
 - **Linux:** `sudo apt-get install tesseract-ocr`
 
@@ -155,6 +193,8 @@ Then install Python wrapper:
 ```bash
 pip install pytesseract
 ```
+
+---
 
 ## Usage
 
@@ -176,9 +216,6 @@ This will open a web browser at `http://localhost:8501`
 ### Step 3: Ingest Documents
 
 **Sidebar → Document Ingestion:**
-
-<img width="402" height="768" alt="image (1)" src="https://github.com/user-attachments/assets/221182cc-eba3-4efe-b6bf-ac9f201bd6af" />
-
 
 1. **PDF Documents:**
    - Click "Upload PDF files"
@@ -243,24 +280,9 @@ The system will:
 >
 > Ollama: "Based on the company policy document, employees can work remotely up to 3 days per week, subject to manager approval."
 
-## Project Structure
-
-```
-rag/
-│
-├── load_documents.py       # LangChain document loaders (PDF, Image, Web)
-├── rag_pipeline.py         # Core RAG logic with LangChain + Ollama
-├── app.py                  # Streamlit web interface
-├── requirements.txt        # Python dependencies (professor's versions)
-├── README.md              # This file
-│
-└── chroma_db/             # ChromaDB storage (auto-created)
-```
+---
 
 ## Technical Details
-
-<img width="1024" height="565" alt="image (2)" src="https://github.com/user-attachments/assets/b6ccdc5b-2809-460f-9ba4-34c42c5d3a9e" />
-
 
 ### Embeddings
 
@@ -338,6 +360,18 @@ Question:
 Answer clearly and cite the source when possible:
 ```
 
+---
+
+## Tips for Different OSes
+
+- Paths in this README use Unix-style separators (`/`). Python handles these fine on Windows too.
+- Virtual environment activation differs:
+  - macOS/Linux: `source venv/bin/activate`
+  - Windows PowerShell: `.\venv\Scripts\Activate.ps1`
+  - Windows cmd: `venv\Scripts\activate.bat`
+
+---
+
 ## Troubleshooting
 
 ### Issue: "Cannot connect to Ollama"
@@ -400,6 +434,14 @@ rm -rf chroma_db/
 # Then re-run the app and ingest documents again
 ```
 
+### Issue: "ModuleNotFoundError"
+
+- Ensure you're in the project root directory.
+- Make sure the virtual environment is activated.
+- Re-run `pip install -r requirements.txt`.
+
+---
+
 ## Performance Notes
 
 **Embedding Generation:**
@@ -414,7 +456,19 @@ rm -rf chroma_db/
 **Vector Search:**
 - Very fast (<100ms) for collections up to 10,000 chunks
 
+---
 
+## Extending the Project
+
+Ideas if you come back to this:
+
+- Add user authentication and multi-user support.
+- Support more document types (e.g. DOCX, HTML) in `load_documents.py`.
+- Add metadata filtering (by filename, date, tags) in `rag_pipeline.py`.
+- Persist conversation history or add logging.
+- Deploy behind a reverse proxy for team access while keeping data local.
+
+---
 
 ## Credits
 
@@ -427,4 +481,4 @@ Built using:
 
 ---
 
-**Ready to build your RAG system? Start with Step 1 above!** 🚀
+**Ready to build your RAG system? Start with the Installation section above!** 🚀
